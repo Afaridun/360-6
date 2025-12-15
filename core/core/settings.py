@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-3n0i#*m3a-6wd%dvc0&u&l+f!g@xniv%3$m4#xc9w241ks=ni5
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['156.253.5.239', 'localhost', '127.0.0.1']
 
 
 # Application definition
@@ -84,8 +84,8 @@ WSGI_APPLICATION = 'core.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'django_db1',
-        'USER': 'postgres',
+        'NAME': 'django_db',
+        'USER': 'django_user',
         'PASSWORD': 'J@han2000',
         'HOST': 'localhost',
         'PORT': '5432',
@@ -128,7 +128,11 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
-STATIC_URL = 'static/'
+import os
+STATIC_URL = '/static/'
+STATIC_ROOT = '/home/' + os.getenv('USER') + '/myapp/staticfiles/'
+MEDIA_URL = '/media/'
+MEDIA_ROOT = '/home/' + os.getenv('USER') + '/myapp/media/'
 
 # During development the project's template "assets" directory holds the theme's
 # static files (assets/css, assets/js, assets/img, etc.). Add it to
@@ -150,7 +154,4 @@ AUTHENTICATION_BACKENDS = [
 
 import os
 BASE_DIR = Path(__file__).resolve().parent.parent  # اگر از Pathlib استفاده می‌کنی
-
-MEDIA_URL = '/media/'
-MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
